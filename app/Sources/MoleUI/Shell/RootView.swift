@@ -25,6 +25,7 @@ struct RootView: View {
             // Hand typing back to a visible terminal, which may be waiting at a sudo prompt.
             if !open, model.runs.isDrawerPresented { model.terminal.focus() }
         }
+        .onChange(of: model.runs.completedRuns) { model.commandFinished() }
         .ignoresSafeArea()
     }
 
@@ -79,6 +80,9 @@ struct ModuleHost: View {
         Group {
             switch module {
             case .dashboard: DashboardView()
+            case .apps: AppsView()
+            case .slim: SlimView()
+            case .history: HistoryView()
             default: PlaceholderModule(module: module)
             }
         }

@@ -17,6 +17,10 @@ final class AppModel {
     private(set) var setup: Setup = .locating
     private(set) var status: StatusService?
     private(set) var environment: [String: String] = [:]
+    /// `mo uninstall --list`, kept between visits to Apps.
+    private(set) var apps: DataResource<[AppEntry]>?
+    /// `mo history --json`, refreshed after every drawer command.
+    private(set) var history: DataResource<HistoryReport>?
     let runner = DataRunner()
     let runs = CommandRunCoordinator()
     @ObservationIgnored let terminal = TerminalSession()
@@ -42,6 +46,8 @@ final class AppModel {
         }
         status?.stop()
         status = nil
+        apps = nil
+        history = nil
         setup = .locating
         let env = MoleEnvironment.make(base: ProcessInfo.processInfo.environment)
         environment = env
@@ -49,6 +55,11 @@ final class AppModel {
             let locator = MoleLocator.fromApp(searchPath: env["PATH"] ?? "")
             let found = try await locator.locate(using: runner, environment: env)
             status = StatusService.live(runner: runner, executable: found.executableURL, environment: env)
+            apps = .command(runner: runner, executable: found.executableURL,
+                            arguments: ["uninstall", "--list"], environment: env, decode: AppInventory.decode)
+            history = .command(runner: runner, executable: found.executableURL,
+                               arguments: ["history", "--json", "--limit", "200"], environment: env,
+                               decode: HistoryReport.decode)
             setup = .ready(found)
         } catch {
             setup = .failed(String(describing: error))
@@ -119,6 +130,15 @@ final class AppModel {
         } else if id.hasPrefix("recent."),
                   let spec = runs.recent.first(where: { "recent.\($0.id.uuidString)" == id }) {
             run(spec.arguments, title: spec.title, mutatesSystem: spec.mutatesSystem)
+        }
+    }
+
+    /// After a drawer command exits: refetch what it may have changed.
+    func commandFinished() {
+        let verb = runs.current?.arguments.first
+        Task {
+            if verb == "uninstall" || verb == "slim" { await apps?.refresh() }
+            await history?.refresh()
         }
     }
 
