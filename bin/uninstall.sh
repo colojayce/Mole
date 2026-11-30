@@ -1774,8 +1774,11 @@ cleanup() {
         wait "$sudo_keepalive_pid" 2> /dev/null || true
         sudo_keepalive_pid=""
     fi
-    # Log session end
-    log_operation_session_end "uninstall" "${files_cleaned:-0}" "${total_size_cleaned:-0}"
+    # End only a run this process opened: a lone end marker reads as an empty
+    # session in mo history, and --help, --list and a rejected flag open none.
+    if [[ "${_MOLE_OPLOG_RUN_COMMAND:-}" == "uninstall" && -n "${_MOLE_OPLOG_RUN_ID:-}" ]]; then
+        log_operation_session_end "uninstall" "${files_cleaned:-0}" "${total_size_cleaned:-0}"
+    fi
     cleanup_temp_files
     show_cursor
     exit "$exit_code"
