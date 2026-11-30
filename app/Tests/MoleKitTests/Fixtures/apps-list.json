@@ -1,0 +1,6 @@
+[
+  {"name":"Motrix","bundle_id":"app.motrix.native","source":"App","uninstall_name":"Motrix","path":"/Applications/Motrix.app","size":"219.5MB"},
+  {"name":"腾讯会议","bundle_id":"com.tencent.meeting","source":"App","uninstall_name":"腾讯会议","path":"/Applications/腾讯会议.app","size":"--"},
+  {"name":"Visual Studio Code","bundle_id":"com.microsoft.VSCode","source":"Homebrew","uninstall_name":"visual-studio-code","path":"/Applications/Visual Studio Code.app","size":"--"},
+  {"name":"Broken","bundle_id":"x.y","source":"App","uninstall_name":"","path":"/Applications/Broken.app","size":"--"}
+]
