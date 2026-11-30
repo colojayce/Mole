@@ -90,7 +90,7 @@ private struct AppsContent: View {
         }
         .onChange(of: resource.loadedAt) {
             // Drop selections whose app is gone (for example after an uninstall).
-            let paths = Set(apps.map(\.path))
+            let paths = Set((resource.value ?? []).map(\.path))
             selected.formIntersection(paths)
         }
     }

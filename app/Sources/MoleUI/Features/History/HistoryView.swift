@@ -197,7 +197,7 @@ private struct SessionsTable: View {
                                 Text("预览").font(.ui(10)).foregroundStyle(Tokens.muted)
                             }
                             if session.endedAt.isEmpty {
-                                Text("未结束").font(.ui(10)).foregroundStyle(Tokens.signal)
+                                Text("未结束").font(.ui(10)).foregroundStyle(Tokens.muted)
                             }
                         }
                         .lineLimit(1)
