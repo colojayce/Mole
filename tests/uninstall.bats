@@ -7442,6 +7442,7 @@ EOF
     run /bin/bash --noprofile --norc <<'EOF'
 set -euo pipefail
 source "$PROJECT_ROOT/bin/uninstall.sh"
+_MOLE_OPLOG_RUN_ID=test-run _MOLE_OPLOG_RUN_COMMAND=uninstall
 stop_uninstall_interactive_screen() { printf 'screen-restored\n'; }
 log_operation_session_end() { printf 'session-ended\n'; }
 cleanup_temp_files() { printf 'scratch-reclaimed\n'; }
@@ -7457,6 +7458,7 @@ EOF
     run /bin/bash --noprofile --norc <<'EOF'
 set -euo pipefail
 source "$PROJECT_ROOT/bin/uninstall.sh"
+_MOLE_OPLOG_RUN_ID=test-run _MOLE_OPLOG_RUN_COMMAND=uninstall
 stop_uninstall_interactive_screen() { printf 'screen-restored\n'; }
 log_operation_session_end() { printf 'session-ended\n'; }
 cleanup_temp_files() { printf 'scratch-reclaimed\n'; }

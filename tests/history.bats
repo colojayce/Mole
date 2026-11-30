@@ -289,14 +289,17 @@ assert sorted(s["command"] for s in sessions) == ["clean", "clean-dry-run"], ses
 '
 }
 
-@test "uninstall help and rejected flags open no operation session" {
+@test "uninstall help, list and rejected flags write no session marker" {
     local log_file="$HOME/Library/Logs/mole/operations.log"
     rm -f "$log_file"
     run env HOME="$HOME" MOLE_TEST_NO_AUTH=1 "$PROJECT_ROOT/mole" uninstall --help
     [[ "$status" -eq 0 ]] || { echo "$output"; return 1; }
     run env HOME="$HOME" MOLE_TEST_NO_AUTH=1 "$PROJECT_ROOT/mole" uninstall --bogus-flag
     [[ "$status" -ne 0 ]] || return 1
-    ! grep -q "session started" "$log_file" 2> /dev/null || { cat "$log_file"; return 1; }
+    run env HOME="$HOME" MOLE_TEST_NO_AUTH=1 "$PROJECT_ROOT/mole" uninstall --list
+    [[ "$status" -eq 0 ]] || { echo "$output"; return 1; }
+    # A lone end marker still reads as an empty session in mo history.
+    ! grep -q "session" "$log_file" 2> /dev/null || { cat "$log_file"; return 1; }
 }
 
 @test "mo history keeps the final deletion row without a newline" {
