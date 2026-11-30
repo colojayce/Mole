@@ -1,0 +1,8 @@
+{"logs":{},"limit":200,
+ "sessions":[
+  {"command":"clean","run_id":"r1","attribution":"run","started_at":"2026-11-30 10:00:00","ended_at":"2026-11-30 10:01:00","items":3,"size":"1.2GB","operation_count":4,"failed_tasks":0,"actions":{"removed":1,"trashed":2,"skipped":1,"failed":0,"rebuilt":0,"other":0}},
+  {"command":"uninstall-dry-run","started_at":"2026-11-30 11:00:00","ended_at":"","items":0,"size":"0B","actions":{"failed":1}}
+ ],
+ "deletions":[
+  {"timestamp":"2026-11-30T10:00:30+0800","mode":"trash","size_kb":2048,"status":"ok","path":"/Users/u/Library/Caches/x"}
+ ]}
